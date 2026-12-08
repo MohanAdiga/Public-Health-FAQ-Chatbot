@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public Health FAQ Chatbot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#q">Skip to question box</a>
+<div class="alert" role="note">
+  <strong>In an emergency, call <span id="emNum">112</span> or <span id="ambNum">108</span> (ambulance).</strong>
+  <span>This chatbot gives general information only. It cannot diagnose or treat.</span>
+</div>
+
+<div class="shell">
+  <aside class="topics" aria-label="Topics">
+    <h2>Browse topics</h2>
+    <ul id="topicList"></ul>
+    <button id="newChat" class="link" type="button">Clear chat</button>
+  </aside>
+
+  <main class="chat">
+    <header>
+      <div class="title-row">
+        <h1>Public Health FAQ</h1>
+        <span id="providerBadge" class="badge" role="status" hidden></span>
+      </div>
+      <p id="org"></p>
+    </header>
+    <div id="log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
+    <form id="form" autocomplete="off">
+      <label for="q" class="sr">Your question</label>
+      <textarea id="q" rows="2" maxlength="1000" aria-describedby="keyHint" placeholder="Ask about vaccines, services, opening hours or appointments"></textarea>
+      <span id="keyHint" class="sr">Press Enter to send, or Shift plus Enter for a new line.</span>
+      <button id="send" type="submit">Send</button>
+    </form>
+    <p class="privacy">Please do not type your name, phone number, email, ID number or medical records.</p>
+  </main>
+
+  <aside class="panel" aria-label="Verified information" aria-live="polite">
+    <h2>Verified information</h2>
+    <div id="verify" class="slip idle">
+      <p class="state">No answer yet</p>
+      <p>After each answer, this panel shows whether it is verified from approved health materials.</p>
+    </div>
+    <h3>Need a person?</h3>
+    <p class="contact">Helpline <a id="phone" href="#"></a></p>
+    <a id="book" class="cta" href="#" target="_blank" rel="noopener">Book an appointment</a>
+  </aside>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
